@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Historias Académicas - SENA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📚 Gestor de Historias Académicas</h1>
+                <p class="subtitle">Sistema de gestión para el SENA</p>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Total:</span>
+                    <span class="stat-value" id="totalDocs">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tamaño:</span>
+                    <span class="stat-value" id="totalSize">0 MB</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h2>Subir Historias Académicas</h2>
+                        <p>Arrastra y suelta un archivo ZIP aquí o haz clic para seleccionar</p>
+                        <p class="upload-hint">El archivo ZIP debe contener archivos PDF</p>
+                        <input type="file" id="fileInput" accept=".zip" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                            Seleccionar Archivo
+                        </button>
+                    </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Subiendo...</p>
+                </div>
+            </section>
+
+            <section class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="🔍 Buscar por nombre, fecha o carpeta de origen..."
+                        autocomplete="off"
+                    >
+                    <button class="btn-clear" id="clearSearch" style="display: none;">✕</button>
+                </div>
+            </section>
+
+            <section class="documents-section">
+                <div class="section-header">
+                    <h2>Documentos</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" id="gridView">⊞</button>
+                        <button class="view-btn" data-view="list" id="listView">☰</button>
+                    </div>
+                </div>
+                
+                <div class="documents-container" id="documentsContainer">
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Cargando documentos...</p>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">📄</div>
+                    <h3>No hay documentos</h3>
+                    <p>Sube tu primer archivo ZIP para comenzar</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para vista previa -->
+    <div class="modal" id="previewModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Vista Previa</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cerrar</button>
+                <button class="btn-primary" id="downloadBtn">Descargar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
